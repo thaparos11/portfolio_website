@@ -1,0 +1,295 @@
+:root{
+    --main-radius: 5px;
+    --main-padding: 15px;
+    --Magenta: #450920;
+    --Black: #000000;
+    --White: #ffffff;
+    --Muave: #A53860;
+    --LavenderBlush: #FFF0F3;
+    --pinkorchid: #CDB4DB;
+    --lavender: #e2eafc;
+    
+
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--White);
+    
+}
+
+
+#container{
+    display: grid;
+    min-height: 100vh;
+    width: 100%;
+    grid-template-areas: 
+    "header"
+    "main"
+    "footer";
+}
+
+header{
+    grid-area: header;
+    gap: 10px;
+    padding: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-top: 10px;
+    border-radius: var(--main-radius);
+    background-color:  var(--Magenta);
+  
+}
+
+nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 30px;
+}
+
+
+nav a{
+    color: var(--White);
+    text-decoration: none;
+    font-weight: bold;
+   
+}
+
+main {
+    grid-area: main;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    grid-template-rows: 2.5fr 1.5fr 1.8fr 1.8fr;
+    grid-template-areas:
+        "about profile skills"
+        "education education experience"
+        "projects projects projects"
+        "blogs blogs blogs";
+        gap: 10px;
+        padding: 10px;
+}
+    
+#about{
+    grid-area: about;
+    border-radius: var(--main-radius);
+    padding: var(--main-padding);
+    background-color: var(--Muave);
+    color:var(--White);
+    align-self: start;
+    min-height: 180px;
+
+}
+
+#profile{
+    grid-area: profile;
+    border-radius: var(--main-radius);
+    padding: var(--main-padding);
+    background-color: var(--White);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 330px;
+    margin-left: 1px;
+    margin-right: 1px;
+    z-index: 2;
+}
+
+#profile img {
+    width: 220px;
+    height: 220px;
+}
+
+
+#skills{
+    grid-area: skills;
+    border-radius: var(--main-radius);
+    padding: var(--main-padding);
+    background-color: var(--Muave);
+    color: var(--White);
+    align-self: end;
+    min-height: 180px;
+}
+
+#education{
+    grid-area: education;
+    border-radius: var(--main-radius);
+    padding: var(--main-padding);
+    background-color: var(--pinkorchid);
+    color:var(--Black);
+}
+
+#experience{
+    grid-area: experience;
+    border-radius: var(--main-radius);
+    padding: var(--main-padding);
+    background-color: var(--pinkorchid);
+    color: var(--Black);
+}
+
+
+#projects{
+    grid-area: projects;
+    border-radius: var(--main-radius);
+    padding: var(--main-padding);
+    background-color: var(--lavender);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    color:var(--Black);
+}
+
+#blogs{
+    grid-area: blogs;
+    border-radius: var(--main-radius);
+    padding: var(--main-padding);
+    background-color: var(--pinkorchid);
+    color: var(--Black);
+    display: flex;
+    gap: 20px;
+}
+
+.project-content,
+.blog-content {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.image,
+.image-box {
+    min-width: 100px;
+    height: 90px;
+    border: 2px solid var(--Black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--White);
+} 
+
+
+.project-content a,
+.blog-content a {
+    display: inline-block;
+    margin-top: 5px;
+    color: var(--Magenta);
+    font-weight: bold;
+}
+
+footer{
+    grid-area: footer;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    border-radius: var(--main-radius);
+    background-color: var(--Magenta);
+    color: var(--White);
+    padding: 10px;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.socials {
+    display: flex;
+    gap: 10px;
+}
+
+.socials a {
+    width: 35px;
+    height: 35px;
+    border: 2px solid var(--White);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: var(--White);
+}
+
+@media (max-width: 500px) {
+    
+    main {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "about"
+            "profile"
+            "skills"
+            "education"
+            "experience"
+            "projects"
+            "blogs";
+            gap: 8px;
+            padding: 8px;
+         }
+         
+         nav {
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+         #about,
+         #profile,
+         #skills,
+         #education,
+         #experience,
+         #projects,
+         #blogs {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        align-self: stretch;
+    }
+
+        #profile img {
+            width: 160px;
+            height: 160px;
+        }
+        
+        #projects{
+            grid-template-columns: 1fr;
+        }
+        #blogs {
+            flex-direction: column;
+        }
+        
+        .project-content,.blog-content {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .image,
+        .image-box {
+            width: 120px;
+            height: 100px;
+    }
+        
+        footer {
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .socials {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    }
